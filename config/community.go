@@ -57,6 +57,7 @@ type CommunityConfig struct {
 	UserIdContainsWordsFilterMaxWords        *int      `json:"user_id_contains_words_filter_max_words,omitempty" envconfig:"user_id_contains_words_filter_max_words" default:"0"`
 	UserIdLengthFilterMaxLength              *int      `json:"user_id_length_filter_max_length,omitempty" envconfig:"user_id_length_filter_max_length" default:"0"`
 	InlineEmojiSizeFilterMaxHeightPixels     *int      `json:"inline_emoji_size_filter_max_height_pixels,omitempty" envconfig:"inline_emoji_size_filter_max_height_pixels" default:"32"`
+	KnownMessageTypes                        *[]string `json:"known_message_types,omitempty" envconfig:"known_message_types" default:"m.text,m.emote,m.notice,m.image,m.video,m.audio,m.file,m.location"`
 
 	// Local AI scanner configs. Each entry enables a specific scanner type for this community
 	// with a custom threshold. The scanner type must match one defined at the instance level.

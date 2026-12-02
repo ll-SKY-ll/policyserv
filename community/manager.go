@@ -178,6 +178,9 @@ func (m *Manager) GetFilterSetForCommunityId(ctx context.Context, communityId st
 	if internal.Dereference(communityConfig.UserIdLengthFilterMaxLength) > 0 {
 		filters = append(filters, filter.UserIdLengthFilterName)
 	}
+	if len(internal.Dereference(communityConfig.KnownMessageTypes)) > 0 {
+		filters = append(filters, filter.UnknownMessageTypesFilterName)
+	}
 	if len(internal.Dereference(communityConfig.ForbiddenUserIdFilterPatterns)) > 0 {
 		filters = append(filters, filter.ForbiddenUserIdFilterName)
 	}
